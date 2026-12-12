@@ -1,5 +1,11 @@
 # Dish Attack!
 
+<p align="center">
+  <a href="https://martycook.github.io/DishAttack/"><img src="assets/play-button.svg" alt="Play Dish Attack! now in your browser" width="400"></a>
+</p>
+
+<p align="center">Works on computers and phones. Nothing to install.</p>
+
 Version 1.0
 
 Load the dishwasher before the clock runs out. Fit every dirty dish into the rack and press **START** in time, or the machine explodes.
@@ -8,9 +14,7 @@ Load the dishwasher before the clock runs out. Fit every dirty dish into the rac
 
 ## Playing the game
 
-**[Play Dish Attack! in your browser](https://martycook.github.io/DishAttack/)**
-
-You can also download `dish-attack.html` and open it. There is nothing to install. The fonts come from Google Fonts, so without an internet connection the game uses your computer's own fonts.
+[Play it online](https://martycook.github.io/DishAttack/), or download `dish-attack.html` and open it. The fonts come from Google Fonts, so without an internet connection the game uses your computer's own fonts.
 
 | To do this | Mouse or touch | Keyboard |
 |---|---|---|
@@ -96,6 +100,7 @@ Scores, unlocked levels, settings and a paused game are stored in your browser. 
 |---|---|
 | `dish-attack.html` | The whole game: page, artwork and sound |
 | `index.html` | Sends the web address to the game |
+| `assets/` | The Play Now! button |
 | `screenshots/` | The pictures in this README |
 | `LICENSE` | The MIT license |
 
