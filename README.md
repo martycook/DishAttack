@@ -8,7 +8,9 @@ Load the dishwasher before the clock runs out. Fit every dirty dish into the rac
 
 ## Playing the game
 
-Open `dish-attack.html` in a web browser. There is nothing to install. The fonts come from Google Fonts, so without an internet connection the game uses your computer's own fonts.
+**[Play Dish Attack! in your browser](https://martycook.github.io/DishAttack/)**
+
+You can also download `dish-attack.html` and open it. There is nothing to install. The fonts come from Google Fonts, so without an internet connection the game uses your computer's own fonts.
 
 | To do this | Mouse or touch | Keyboard |
 |---|---|---|
@@ -93,6 +95,7 @@ Scores, unlocked levels, settings and a paused game are stored in your browser. 
 | File | What it is |
 |---|---|
 | `dish-attack.html` | The whole game: page, artwork and sound |
+| `index.html` | Sends the web address to the game |
 | `screenshots/` | The pictures in this README |
 | `LICENSE` | The MIT license |
 
