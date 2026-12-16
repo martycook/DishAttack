@@ -146,7 +146,7 @@ button.primary{background:var(--butter)}
   <div class="clock"><div class="track"><div class="fill" id="fill"></div></div><b id="time">0:00</b></div>
   <div id="play">
     <section id="washer" aria-label="Dishwasher">
-      <div class="panel"><span class="msg" id="msg"></span><button id="solve" type="button">Auto Solve</button><button id="home" type="button" hidden>Main menu</button><button id="start" type="button">START</button></div>
+      <div class="panel"><span class="msg" id="msg"></span><button id="solve" type="button">Auto Solve</button><button id="restart" type="button" hidden>Restart</button><button id="home" type="button" hidden>Main menu</button><button id="start" type="button">START</button></div>
       <div id="racks"></div>
     </section>
     <section id="counter" aria-label="Counter">
@@ -392,7 +392,8 @@ function hud(){
   $("start").disabled=G.mode!=="play";
   $("solve").textContent=G.mode==="solved"?"New puzzle":"Auto Solve";
   $("solve").disabled=G.mode!=="play"&&G.mode!=="solved";
-  $("home").hidden=G.mode!=="solved";
+  $("home").hidden=G.mode!=="solved"&&G.mode!=="play";
+  $("restart").hidden=G.mode!=="play";
   $("counter").hidden=G.mode==="solved";
   document.body.classList.toggle("docked",G.mode==="play"||G.mode==="solving");
   $("mute").textContent=save.mute?"Sound: off":"Sound: on";
@@ -892,6 +893,16 @@ function explode(){
 
 $("start").onclick=pressStart;
 $("home").onclick=()=>intro(G.level);
+$("restart").onclick=()=>{
+  /* stop the clock while the player decides; Cancel carries on without a pause penalty */
+  pause(false);
+  if(G.mode!=="paused")return;
+  card(`<h2>Restart the game?</h2><p>This erases all your progress, scores and fastest times, and takes you back to the main menu as if you had never played.</p><p>Sound settings are kept.</p>`,
+    [["Cancel",go,true],["Erase and restart",()=>{
+      Object.assign(save,{level:0,best:[],fast:[],run:null,streak:0});persist();
+      intro(0);
+    }]]);
+};
 $("solve").onclick=()=>{if(G.mode==="solved")start(G.level);else autoSolve();};
 $("pause").onclick=()=>pause(true);
 $("mute").onclick=()=>{save.mute=!save.mute;persist();hud();if(!save.mute)jingle();};
